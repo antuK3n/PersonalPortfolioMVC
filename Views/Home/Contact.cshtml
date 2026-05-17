@@ -1,0 +1,112 @@
+@model ContactMessage
+@{
+    ViewData["Title"] = "Contact";
+}
+
+<section class="page-header bg-primary text-white py-5">
+    <div class="container text-center">
+        <h1 class="fw-bold">Contact Me</h1>
+        <p class="lead mb-0">Let's get in touch and discuss your project</p>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-4 mb-4 mb-lg-0">
+                <h4 class="fw-bold mb-4">Get In Touch</h4>
+                <p class="text-muted mb-4">Feel free to reach out if you have any questions or want to work together on a project.</p>
+
+                <div class="d-flex mb-3">
+                    <div class="contact-icon bg-primary text-white rounded-circle me-3">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div>
+                        <h6 class="mb-0">Email</h6>
+                        <small class="text-muted">ken@example.com</small>
+                    </div>
+                </div>
+
+                <div class="d-flex mb-3">
+                    <div class="contact-icon bg-primary text-white rounded-circle me-3">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <div>
+                        <h6 class="mb-0">Phone</h6>
+                        <small class="text-muted">+63 912 345 6789</small>
+                    </div>
+                </div>
+
+                <div class="d-flex mb-3">
+                    <div class="contact-icon bg-primary text-white rounded-circle me-3">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div>
+                        <h6 class="mb-0">Location</h6>
+                        <small class="text-muted">Philippines</small>
+                    </div>
+                </div>
+
+                <hr class="my-4">
+
+                <h6 class="fw-bold mb-3">Follow Me</h6>
+                <div class="social-links">
+                    <a href="#" class="btn btn-outline-dark btn-sm me-2"><i class="fab fa-github"></i></a>
+                    <a href="#" class="btn btn-outline-primary btn-sm me-2"><i class="fab fa-linkedin"></i></a>
+                    <a href="#" class="btn btn-outline-info btn-sm"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+
+            <div class="col-lg-8">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <h4 class="fw-bold mb-4">Send a Message</h4>
+
+                        @if (TempData["SuccessMessage"] != null)
+                        {
+                            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                                @TempData["SuccessMessage"]
+                                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                            </div>
+                        }
+
+                        <form asp-action="Contact" method="post">
+                            @Html.AntiForgeryToken()
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label asp-for="Name" class="form-label">Your Name</label>
+                                    <input asp-for="Name" class="form-control" placeholder="John Doe" />
+                                    <span asp-validation-for="Name" class="text-danger"></span>
+                                </div>
+                                <div class="col-md-6">
+                                    <label asp-for="Email" class="form-label">Your Email</label>
+                                    <input asp-for="Email" class="form-control" placeholder="john@example.com" />
+                                    <span asp-validation-for="Email" class="text-danger"></span>
+                                </div>
+                                <div class="col-12">
+                                    <label asp-for="Subject" class="form-label">Subject</label>
+                                    <input asp-for="Subject" class="form-control" placeholder="Project Inquiry" />
+                                    <span asp-validation-for="Subject" class="text-danger"></span>
+                                </div>
+                                <div class="col-12">
+                                    <label asp-for="Message" class="form-label">Message</label>
+                                    <textarea asp-for="Message" class="form-control" rows="5" placeholder="Tell me about your project..."></textarea>
+                                    <span asp-validation-for="Message" class="text-danger"></span>
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-primary btn-lg">
+                                        <i class="fas fa-paper-plane me-2"></i>Send Message
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,106 @@
+@model IEnumerable<Skill>
+@{
+    ViewData["Title"] = "Skills";
+}
+
+<section class="page-header bg-primary text-white py-5">
+    <div class="container text-center">
+        <h1 class="fw-bold">My Skills</h1>
+        <p class="lead mb-0">Technologies and tools I work with</p>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-6 mb-4">
+                <h3 class="fw-bold mb-4">Technical Skills</h3>
+                @foreach (var skill in Model)
+                {
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between mb-1">
+                            <span class="fw-semibold">@skill.Name</span>
+                            <span class="text-muted">@skill.Proficiency%</span>
+                        </div>
+                        <div class="progress" style="height: 10px;">
+                            <div class="progress-bar bg-primary" role="progressbar" style="width: @skill.Proficiency%"></div>
+                        </div>
+                    </div>
+                }
+            </div>
+            <div class="col-lg-6">
+                <h3 class="fw-bold mb-4">Tools & Technologies</h3>
+                <div class="row g-3">
+                    <div class="col-6 col-md-4">
+                        <div class="card border-0 shadow-sm text-center p-3">
+                            <i class="fab fa-microsoft fa-2x text-primary mb-2"></i>
+                            <small>Visual Studio</small>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4">
+                        <div class="card border-0 shadow-sm text-center p-3">
+                            <i class="fab fa-git-alt fa-2x text-danger mb-2"></i>
+                            <small>Git</small>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4">
+                        <div class="card border-0 shadow-sm text-center p-3">
+                            <i class="fab fa-github fa-2x text-dark mb-2"></i>
+                            <small>GitHub</small>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4">
+                        <div class="card border-0 shadow-sm text-center p-3">
+                            <i class="fas fa-database fa-2x text-warning mb-2"></i>
+                            <small>SQL Server</small>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4">
+                        <div class="card border-0 shadow-sm text-center p-3">
+                            <i class="fab fa-bootstrap fa-2x text-purple mb-2"></i>
+                            <small>Bootstrap</small>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4">
+                        <div class="card border-0 shadow-sm text-center p-3">
+                            <i class="fab fa-docker fa-2x text-info mb-2"></i>
+                            <small>Docker</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="bg-light py-5">
+    <div class="container">
+        <h3 class="fw-bold text-center mb-5">Soft Skills</h3>
+        <div class="row g-4 text-center">
+            <div class="col-md-3 col-6">
+                <div class="p-3">
+                    <i class="fas fa-users fa-3x text-primary mb-3"></i>
+                    <h6>Team Collaboration</h6>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="p-3">
+                    <i class="fas fa-comments fa-3x text-success mb-3"></i>
+                    <h6>Communication</h6>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="p-3">
+                    <i class="fas fa-lightbulb fa-3x text-warning mb-3"></i>
+                    <h6>Problem Solving</h6>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="p-3">
+                    <i class="fas fa-clock fa-3x text-info mb-3"></i>
+                    <h6>Time Management</h6>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
